@@ -156,7 +156,7 @@ export const interests = [
   },
 ];
 
-export type ProjectTag = 'personal' | 'school';
+export type Language = 'C#' | 'Java' | 'JavaScript' | 'Kotlin';
 
 export interface MediaItem {
   src: string;
@@ -169,7 +169,7 @@ export interface Project {
   id: string;
   title: string;
   tagLine: string;
-  tags: ProjectTag[];
+  languages: Language[];
   image: string;
   imageAlt: string;
   /** Extra screenshots/videos shown in the full-screen viewer. Defaults to just `image`. */
@@ -186,7 +186,7 @@ export const projects: Project[] = [
     id: 'pc-build-helper',
     title: 'PC Build Helper',
     tagLine: 'C# · MVC · JAVASCRIPT',
-    tags: ['personal'],
+    languages: ['C#', 'JavaScript'],
     image: 'images/PC Helper.png',
     imageAlt: 'PC Build Helper app',
     summary: 'Full-stack app that checks part compatibility in real time while you build a PC.',
@@ -201,7 +201,7 @@ export const projects: Project[] = [
     id: 'loan-calculator',
     title: 'Loan Calculator',
     tagLine: 'JAVA · JAVAFX',
-    tags: ['school'],
+    languages: ['Java'],
     image: 'images/Loan Calculator.png',
     imageAlt: 'Loan calculator app',
     summary: 'Student loan calculator with a clear GUI and robust input validation.',
@@ -213,31 +213,27 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 'statistic-calculator',
-    title: 'Statistic Calculator',
-    tagLine: 'C++',
-    tags: ['school'],
-    image: 'images/stats.png',
-    imageAlt: 'Statistics calculator output',
-    summary: 'Descriptive statistics, outlier detection and regression from file or manual input.',
-    bullets: [
-      'Reads datasets from files or manual input.',
-      'Mean, median, variance, standard deviation, modes and regression.',
-      'Flags outliers at 2× and 3× thresholds.',
+    id: 'ontrack',
+    title: 'OnTrack',
+    tagLine: 'KOTLIN · ANDROID · FIREBASE',
+    languages: ['Kotlin'],
+    image: 'images/ontrack-expenses.png',
+    imageAlt: 'OnTrack expenses screen',
+    gallery: [
+      { src: 'images/ontrack-join.png', alt: 'OnTrack join a house screen', caption: 'Join a house with a 6-character code' },
+      { src: 'images/ontrack-create.png', alt: 'OnTrack create a house screen', caption: 'Create a new house' },
+      { src: 'images/ontrack-expenses.png', alt: 'OnTrack expenses screen', caption: "House expenses and this month's total" },
+      { src: 'images/ontrack-add-expense.png', alt: 'OnTrack add expense screen', caption: 'Add an expense' },
+      { src: 'images/ontrack-edit-expense.png', alt: 'OnTrack edit expense screen', caption: 'Edit or delete an expense' },
+      { src: 'images/ontrack-roommates.png', alt: 'OnTrack roommates screen', caption: 'Roommates and the shareable house code' },
+      { src: 'images/ontrack-about.png', alt: 'OnTrack about screen', caption: 'About screen' },
     ],
-  },
-  {
-    id: 'databases',
-    title: 'Creating & Optimizing Databases',
-    tagLine: 'SQL SERVER',
-    tags: ['school'],
-    image: 'images/database.png',
-    imageAlt: 'Database diagram',
-    summary: 'Schemas, indexes, stored procedures and transactions built from project requirements.',
+    summary: 'Android app that lets roommates track and split shared household bills, synced in real time.',
     bullets: [
-      'Schema designed from detailed project requirements.',
-      'Indexes and stored procedures for fast, maintainable queries.',
-      'Transactions with commit and rollback to protect data integrity.',
+      'Native Android app in Kotlin using MVVM, ViewBinding, coroutines and StateFlow.',
+      "Roommates create a house or join one with a 6-character code; bills added on one phone appear on everyone else's instantly through Firebase Firestore.",
+      'Works offline: bills added without a connection sync automatically when it returns. Anonymous sign-in, so no passwords.',
+      'Bills split equally among payers and sharers, stored in cents with a leftover-cent rule so shares always add up exactly.',
     ],
     featured: true,
   },
@@ -245,7 +241,7 @@ export const projects: Project[] = [
     id: 'wordle',
     title: 'Daily Wordle',
     tagLine: 'C# · gRPC · WPF',
-    tags: ['school'],
+    languages: ['C#'],
     image: 'images/wordle.png',
     imageAlt: 'Wordle game board',
     summary: 'Daily Wordle game with a WPF client and two gRPC services.',
@@ -260,7 +256,7 @@ export const projects: Project[] = [
     id: 'cupid-pigeon',
     title: 'Cupid Pigeon',
     tagLine: 'REACT · C# · ASP.NET CORE · MONGODB',
-    tags: ['school'],
+    languages: ['JavaScript', 'C#'],
     image: 'images/cupid-pigeon-signup.png',
     imageAlt: 'Cupid Pigeon sign-up screen',
     gallery: [
@@ -275,9 +271,26 @@ export const projects: Project[] = [
       'Mobile-first profile builder covering salutation, date of birth, gender, photo and preferred contact method.',
     ],
   },
+  {
+    id: 'pokemon-project',
+    title: 'Pokemon Project',
+    tagLine: 'HTML · CSS · JAVASCRIPT',
+    languages: ['JavaScript'],
+    image: 'images/pokemon-project.png',
+    imageAlt: 'Pokemon Project comparing Ekans and Rhyhorn side by side',
+    summary: 'My first personal project: a web page that looks up Pokemon by ID and compares two side by side.',
+    bullets: [
+      'My first personal project, built with HTML, CSS and JavaScript.',
+      "Enter a Pokemon ID to retrieve its number, name, height, weight and picture.",
+      'Compare page shows two Pokemon side by side.',
+    ],
+  },
 ];
 
-export const projectFilters: { id: ProjectTag; label: string }[] = [
-  { id: 'personal', label: 'Personal Project' },
-  { id: 'school', label: 'School Work' },
+export const projectFilters: { id: Language | 'all'; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'C#', label: 'C#' },
+  { id: 'Java', label: 'Java' },
+  { id: 'JavaScript', label: 'JavaScript' },
+  { id: 'Kotlin', label: 'Kotlin' },
 ];

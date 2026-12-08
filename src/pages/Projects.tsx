@@ -9,8 +9,8 @@ type FilterId = (typeof projectFilters)[number]['id'];
 
 export function Projects() {
   usePageTitle('Projects | Van Naranjo');
-  const [filter, setFilter] = useState<FilterId>('personal');
-  const shown = projects.filter((p) => p.tags.includes(filter));
+  const [filter, setFilter] = useState<FilterId>('all');
+  const shown = filter === 'all' ? projects : projects.filter((p) => p.languages.includes(filter));
 
   return (
     <>
@@ -19,12 +19,12 @@ export function Projects() {
           <p className="eyebrow">Projects</p>
           <h1>Things I've built</h1>
           <p className="lead">
-            School and personal projects, from desktop apps in Java and C++ to databases and a full-stack C# web app. My
+            School and personal projects, from a Kotlin Android app and Java desktop apps to full-stack C# web apps. My
             professional work at LBMX is on the <Link to="/experience">Experience</Link> page.
           </p>
         </section>
 
-        <div className="container filters" role="group" aria-label="Filter projects by category">
+        <div className="container filters" role="group" aria-label="Filter projects by programming language">
           {projectFilters.map((f) => (
             <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
               {f.label}
